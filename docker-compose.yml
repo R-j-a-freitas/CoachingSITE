@@ -1,0 +1,81 @@
+# Paula Lopes - Coaching Educativo
+# Docker Compose Configuration
+# Sistema de Blog e Newsletter
+
+version: '3.8'
+
+services:
+  # Servidor Web
+  web:
+    image: php:8.1-apache
+    container_name: paula-lopes-web
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./:/var/www/html
+      - ./docker/apache.conf:/etc/apache2/sites-available/000-default.conf
+      - ./docker/php.ini:/usr/local/etc/php/php.ini
+    depends_on:
+      - database
+    environment:
+      - APACHE_DOCUMENT_ROOT=/var/www/html
+    restart: unless-stopped
+
+  # Base de Dados
+  database:
+    image: mysql:8.0
+    container_name: paula-lopes-db
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database.sql:/docker-entrypoint-initdb.d/init.sql
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: paula_lopes_blog
+      MYSQL_USER: paula_user
+      MYSQL_PASSWORD: paula_password
+    restart: unless-stopped
+
+  # phpMyAdmin
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: paula-lopes-pma
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: database
+      PMA_USER: paula_user
+      PMA_PASSWORD: paula_password
+    depends_on:
+      - database
+    restart: unless-stopped
+
+  # Redis (Cache - Opcional)
+  redis:
+    image: redis:7-alpine
+    container_name: paula-lopes-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # Nginx (Load Balancer - Opcional)
+  nginx:
+    image: nginx:alpine
+    container_name: paula-lopes-nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - ./docker/nginx.conf:/etc/nginx/nginx.conf
+    depends_on:
+      - web
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+    driver: local
+
+networks:
+  default:
+    name: paula-lopes-network

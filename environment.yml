@@ -1,0 +1,41 @@
+# Paula Lopes - Coaching Educativo
+# Environment Configuration
+# Sistema de Blog e Newsletter
+
+name: paula-lopes-blog
+channels:
+  - conda-forge
+  - defaults
+
+dependencies:
+  # Sistema Operativo
+  - python=3.8  # Para scripts de automação (opcional)
+  
+  # Servidor Web (se usar Python)
+  - flask=2.0.1  # Alternativa ao PHP (opcional)
+  - gunicorn=20.1.0  # Servidor WSGI (opcional)
+  
+  # Base de Dados
+  - mysql-connector-python=8.0.25  # Conector MySQL para Python
+  - sqlalchemy=1.4.23  # ORM (opcional)
+  
+  # Email
+  - sendgrid=6.9.0  # Serviço de email (opcional)
+  - smtplib  # Biblioteca nativa Python
+  
+  # Utilitários
+  - requests=2.25.1  # HTTP requests
+  - beautifulsoup4=4.9.3  # Web scraping (opcional)
+  - pandas=1.3.0  # Análise de dados (opcional)
+  
+  # Desenvolvimento
+  - jupyter=1.0.0  # Notebooks (opcional)
+  - ipython=7.25.0  # Shell interativo (opcional)
+
+# Nota: Este ambiente é opcional
+# O sistema principal funciona com PHP + MySQL
+# Este ambiente pode ser usado para:
+# - Scripts de automação
+# - Análise de dados
+# - Backup automatizado
+# - Monitorização

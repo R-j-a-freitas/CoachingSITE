@@ -1,0 +1,191 @@
+# Paula Lopes - Coaching Educativo
+# Sistema de Blog e Newsletter
+# Requirements e Dependências
+
+# ========================================
+# SERVIDOR WEB E PHP
+# ========================================
+
+# Servidor Web (escolher uma opção):
+# - Apache 2.4+ (recomendado)
+# - Nginx 1.18+
+# - IIS 10+ (Windows)
+
+# PHP 7.4+ (mínimo) ou PHP 8.0+ (recomendado)
+# Extensões PHP necessárias:
+php-pdo
+php-pdo-mysql
+php-mbstring
+php-openssl
+php-curl
+php-gd
+php-xml
+php-zip
+php-json
+php-session
+php-mail
+
+# ========================================
+# BASE DE DADOS
+# ========================================
+
+# MySQL 5.7+ ou MariaDB 10.3+
+# Ou PostgreSQL 12+ (com adaptações)
+# Ou SQLite 3+ (para desenvolvimento)
+
+# ========================================
+# FERRAMENTAS DE DESENVOLVIMENTO
+# ========================================
+
+# Para Windows:
+# - XAMPP 8.0+ (recomendado)
+# - WAMP 3.2+
+# - Laragon 4.0+
+
+# Para Linux/Mac:
+# - LAMP Stack
+# - MAMP (Mac)
+# - Docker (opcional)
+
+# ========================================
+# DEPENDÊNCIAS DO SISTEMA
+# ========================================
+
+# Sistema Operativo:
+# - Windows 10+ (recomendado)
+# - Linux Ubuntu 18.04+
+# - macOS 10.15+
+
+# Memória RAM:
+# - Mínimo: 2GB
+# - Recomendado: 4GB+
+
+# Espaço em Disco:
+# - Mínimo: 500MB
+# - Recomendado: 2GB+
+
+# ========================================
+# CONFIGURAÇÕES DE EMAIL
+# ========================================
+
+# Para Newsletter (opcional):
+# - SMTP Server (Gmail, Outlook, etc.)
+# - Conta de email com autenticação
+# - Senha de aplicação (Gmail)
+
+# ========================================
+# SEGURANÇA
+# ========================================
+
+# Certificados SSL (produção):
+# - Let's Encrypt (gratuito)
+# - Certificado comercial
+
+# Firewall:
+# - Porta 80 (HTTP)
+# - Porta 443 (HTTPS)
+# - Porta 3306 (MySQL - opcional)
+
+# ========================================
+# FERRAMENTAS ADICIONAIS
+# ========================================
+
+# Editor de código:
+# - Visual Studio Code (recomendado)
+# - Sublime Text
+# - PhpStorm
+
+# Cliente de base de dados:
+# - phpMyAdmin (incluído no XAMPP)
+# - MySQL Workbench
+# - DBeaver
+
+# ========================================
+# DEPENDÊNCIAS DO PROJETO
+# ========================================
+
+# Ficheiros essenciais:
+index.html
+blog.php
+admin.php
+config.php
+database.sql
+styles.css
+blog-styles.css
+admin-styles.css
+script.js
+admin-script.js
+newsletter-send.php
+unsubscribe.php
+
+# Pasta de imagens:
+Imagens/
+├── ilustracaobotas.png
+├── botanano.jpeg
+├── botas.jpeg
+├── listracaobota.jpeg
+└── nano-banana-2025-10-25T12-11-35.png
+
+# ========================================
+# CONFIGURAÇÕES DE PRODUÇÃO
+# ========================================
+
+# Servidor de produção:
+# - Apache/Nginx com PHP-FPM
+# - MySQL/MariaDB
+# - SSL Certificate
+# - Backup automático
+# - Monitorização
+
+# CDN (opcional):
+# - Cloudflare
+# - AWS CloudFront
+# - MaxCDN
+
+# ========================================
+# VERSÕES TESTADAS
+# ========================================
+
+# PHP: 7.4, 8.0, 8.1, 8.2
+# MySQL: 5.7, 8.0
+# Apache: 2.4
+# Windows: 10, 11
+# Linux: Ubuntu 18.04, 20.04, 22.04
+
+# ========================================
+# INSTALAÇÃO RÁPIDA
+# ========================================
+
+# Windows (XAMPP):
+# 1. Download XAMPP: https://www.apachefriends.org/download.html
+# 2. Instalar e executar
+# 3. Iniciar Apache e MySQL
+# 4. Copiar ficheiros para C:\xampp\htdocs\SITE\
+# 5. Acessar http://localhost/SITE/
+
+# Linux (LAMP):
+# sudo apt update
+# sudo apt install apache2 mysql-server php php-mysql php-mbstring
+# sudo systemctl start apache2 mysql
+
+# Docker (opcional):
+# docker run -d -p 80:80 -p 3306:3306 -v $(pwd):/var/www/html php:8.1-apache
+
+# ========================================
+# NOTAS IMPORTANTES
+# ========================================
+
+# 1. Sempre fazer backup antes de atualizações
+# 2. Testar em ambiente de desenvolvimento primeiro
+# 3. Configurar SSL em produção
+# 4. Monitorizar logs de erro
+# 5. Manter dependências atualizadas
+
+# ========================================
+# SUPORTE
+# ========================================
+
+# Documentação: README.md
+# Debug: debug-info.html
+# Guia rápido: quick-start.html
+# Correção: fix-common-issues.php

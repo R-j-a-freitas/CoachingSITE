@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Painel Administrativo</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="admin-nav">
+                <h1>Teste - Painel Administrativo</h1>
+                <div class="admin-actions">
+                    <a href="admin.php" class="btn btn-secondary">Voltar ao Admin</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="admin-tabs">
+            <button class="tab-btn active" data-tab="articles">Artigos</button>
+            <button class="tab-btn" data-tab="subscribers">Subscritores</button>
+            <button class="tab-btn" data-tab="newsletter">Newsletter</button>
+        </div>
+
+        <!-- Articles Tab -->
+        <div class="tab-content active" id="articles">
+            <div class="admin-section">
+                <h2>Gestão de Artigos</h2>
+                
+                <!-- Create/Edit Article Form -->
+                <div class="create-article">
+                    <h3 id="form-title">Criar Novo Artigo</h3>
+                    <form method="POST" class="article-form" id="article-form">
+                        <input type="hidden" id="article_id" name="article_id" value="">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="title">Título</label>
+                                <input type="text" id="title" name="title" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="status">Estado</label>
+                                <select id="status" name="status">
+                                    <option value="draft">Rascunho</option>
+                                    <option value="published">Publicado</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="excerpt">Excerto</label>
+                            <textarea id="excerpt" name="excerpt" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="content">Conteúdo</label>
+                            <textarea id="content" name="content" rows="10" required></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" name="create_article" class="btn btn-primary" id="submit-btn">Criar Artigo</button>
+                            <button type="button" class="btn btn-secondary" id="cancel-edit" style="display: none;">Cancelar Edição</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Articles List -->
+                <div class="articles-list">
+                    <h3>Artigos Existentes</h3>
+                    <div class="articles-table">
+                        <div class="article-row" 
+                             data-article-id="1"
+                             data-title="Artigo de Teste"
+                             data-content="Conteúdo do artigo de teste"
+                             data-excerpt="Excerto do artigo"
+                             data-status="published">
+                            <div class="article-info">
+                                <h4>Artigo de Teste</h4>
+                                <p class="article-meta">
+                                    Publicado • 01/01/2024 10:00
+                                </p>
+                            </div>
+                            <div class="article-actions">
+                                <button class="btn btn-small" onclick="editArticle(1)">Editar</button>
+                                <button class="btn btn-small btn-danger" onclick="confirmDelete('Tem certeza?')">Eliminar</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subscribers Tab -->
+        <div class="tab-content" id="subscribers">
+            <div class="admin-section">
+                <h2>Subscritores da Newsletter</h2>
+                <div class="subscribers-stats">
+                    <div class="stat-card">
+                        <h3>5</h3>
+                        <p>Total de Subscritores</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>4</h3>
+                        <p>Ativos</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>1</h3>
+                        <p>Inativos</p>
+                    </div>
+                </div>
+                <div class="subscribers-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome</th>
+                                <th>Email</th>
+                                <th>Idade</th>
+                                <th>Estado</th>
+                                <th>Data de Subscrição</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>João Silva</td>
+                                <td>joao@email.com</td>
+                                <td>35</td>
+                                <td>
+                                    <span class="status active">Ativo</span>
+                                </td>
+                                <td>01/01/2024</td>
+                                <td>
+                                    <button class="btn btn-small">Desativar</button>
+                                    <button class="btn btn-small btn-danger">Eliminar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Newsletter Tab -->
+        <div class="tab-content" id="newsletter">
+            <div class="admin-section">
+                <h2>Gestão de Newsletter</h2>
+                
+                <!-- Newsletter Stats -->
+                <div class="newsletter-stats">
+                    <div class="stat-card">
+                        <h3>4</h3>
+                        <p>Subscritores Ativos</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>2</h3>
+                        <p>Newsletters Enviadas</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>8</h3>
+                        <p>Total de Emails Enviados</p>
+                    </div>
+                </div>
+                
+                <!-- Send Newsletter Form -->
+                <div class="newsletter-form-section">
+                    <h3>Enviar Newsletter</h3>
+                    <form method="POST" class="newsletter-form">
+                        <div class="form-group">
+                            <label for="article_id">Artigo Base</label>
+                            <select id="article_id" name="article_id" required>
+                                <option value="">Selecionar artigo...</option>
+                                <option value="1">Artigo de Teste</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Assunto do Email</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="content">Conteúdo do Email</label>
+                            <textarea id="content" name="content" rows="10" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" name="send_to_all" checked> 
+                                Enviar para todos os subscritores ativos (4)
+                            </label>
+                        </div>
+                        <button type="submit" name="send_newsletter" class="btn btn-primary">Enviar Newsletter</button>
+                    </form>
+                </div>
+
+                <!-- Newsletter Templates -->
+                <div class="newsletter-templates">
+                    <h3>Templates de Newsletter</h3>
+                    <div class="templates-grid">
+                        <div class="template-card" onclick="useTemplate('new_article')">
+                            <h4>Novo Artigo</h4>
+                            <p>Template para anunciar novos artigos</p>
+                        </div>
+                        <div class="template-card" onclick="useTemplate('welcome')">
+                            <h4>Boas-vindas</h4>
+                            <p>Template de boas-vindas para novos subscritores</p>
+                        </div>
+                        <div class="template-card" onclick="useTemplate('monthly')">
+                            <h4>Newsletter Mensal</h4>
+                            <p>Template para newsletter mensal</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin-script-fixed.js"></script>
+</body>
+</html>
+
